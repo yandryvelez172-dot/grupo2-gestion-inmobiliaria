@@ -1,0 +1,134 @@
+<mxfile host="app.diagrams.net" agent="ChatGPT">
+  <diagram id="DA-02_Liquidaciones_Comisiones" name="DA-02 / LIQUIDACIÓN Y COMISIONES">
+    <mxGraphModel dx="1483" dy="743" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="1120" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ttl" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=22;fontStyle=1;fontColor=#203B5A;" value="DA-02 / LIQUIDACIÓN Y COMISIONES" vertex="1">
+          <mxGeometry height="42" width="1300" x="100" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="sub" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=13;fontColor=#435466;" value="Proceso: cierre administrativo mensual y cálculo de comisión | RN-01, RN-02, RN-12, RN-14 | RF-15, RF-16, RF-21" vertex="1">
+          <mxGeometry height="30" width="1200" x="150" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_user" parent="1" style="swimlane;html=1;startSize=34;horizontal=0;fillColor=#EAF2F8;swimlaneFillColor=#FFFFFF;strokeColor=#4A78A8;fontStyle=1;fontSize=14;align=center;verticalAlign=top;" value="USUARIO / RESPONSABLE" vertex="1">
+          <mxGeometry height="870" width="420" x="70" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="s" parent="lane_user" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EAF4EA;strokeColor=#4F8054;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="34" width="34" x="150" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="a1" parent="lane_user" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4A78A8;strokeWidth=2;fontSize=13;align=center;verticalAlign=middle;spacing=7;" value="Iniciar cierre del período&lt;br&gt;administrativo mensual de la propiedad" vertex="1">
+          <mxGeometry height="78" width="235" x="55" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" parent="lane_user" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4A78A8;strokeWidth=2;fontSize=13;align=center;verticalAlign=middle;spacing=7;" value="Seleccionar propiedad y&lt;br&gt;período a liquidar" vertex="1">
+          <mxGeometry height="70" width="235" x="55" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="a3" parent="lane_user" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4A78A8;strokeWidth=2;fontSize=13;align=center;verticalAlign=middle;spacing=7;" value="Revisar período y solicitar&lt;br&gt;corrección de información" vertex="1">
+          <mxGeometry height="75" width="235" x="55" y="385" as="geometry" />
+        </mxCell>
+        <mxCell id="a4" parent="lane_user" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCEDE7;strokeColor=#A97924;strokeWidth=2;fontSize=12;align=center;verticalAlign=middle;spacing=6;" value="Solicitar definición o&lt;br&gt;aclaración de la comisión" vertex="1">
+          <mxGeometry height="75" width="235" x="55" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_sys" parent="1" style="swimlane;html=1;startSize=34;horizontal=0;fillColor=#EAF4EA;swimlaneFillColor=#FFFFFF;strokeColor=#4F8054;fontStyle=1;fontSize=14;align=center;verticalAlign=top;" value="SISTEMA WEB DE GESTIÓN INMOBILIARIA" vertex="1">
+          <mxGeometry height="870" width="940" x="490" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="B18BZzMIj0fWdJDg_LkW-1" edge="1" parent="lane_sys" source="v1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="p1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v1" parent="lane_sys" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF7E8;strokeColor=#A97924;strokeWidth=2;fontSize=12;align=center;verticalAlign=middle;" value="¿El período ya fue&lt;br&gt;cerrado?" vertex="1">
+          <mxGeometry height="100" width="150" x="95" y="85" as="geometry" />
+        </mxCell>
+        <mxCell id="v2" parent="lane_sys" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF7E8;strokeColor=#A97924;strokeWidth=2;fontSize=12;align=center;verticalAlign=middle;" value="¿Los ingresos están&lt;br&gt;completos y consistentes?" vertex="1">
+          <mxGeometry height="105" width="150" x="95" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="v3" parent="lane_sys" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF7E8;strokeColor=#A97924;strokeWidth=2;fontSize=12;align=center;verticalAlign=middle;" value="¿Existe comisión definida&lt;br&gt;en el contrato?" vertex="1">
+          <mxGeometry height="105" width="150" x="95" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="p1" parent="lane_sys" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF4EA;strokeColor=#4F8054;strokeWidth=2;fontSize=13;align=center;verticalAlign=middle;spacing=7;" value="Consultar movimientos e información&lt;br&gt;contractual del período" vertex="1">
+          <mxGeometry height="75" width="270" x="335" y="85" as="geometry" />
+        </mxCell>
+        <mxCell id="p2" parent="lane_sys" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF4EA;strokeColor=#4F8054;strokeWidth=2;fontSize=13;align=center;verticalAlign=middle;spacing=7;" value="Verificar integridad y consistencia&lt;br&gt;de los ingresos registrados" vertex="1">
+          <mxGeometry height="75" width="270" x="335" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="p3" parent="lane_sys" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF4EA;strokeColor=#4F8054;strokeWidth=2;fontSize=13;align=center;verticalAlign=middle;spacing=7;" value="Obtener condición/porcentaje de comisión&lt;br&gt;establecido en el contrato" vertex="1">
+          <mxGeometry height="75" width="270" x="335" y="455" as="geometry" />
+        </mxCell>
+        <mxCell id="p4" parent="lane_sys" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF4EA;strokeColor=#4F8054;strokeWidth=2;fontSize=13;align=center;verticalAlign=middle;spacing=7;" value="Calcular la comisión del administrador&lt;br&gt;según las condiciones contractuales" vertex="1">
+          <mxGeometry height="75" width="270" x="335" y="615" as="geometry" />
+        </mxCell>
+        <mxCell id="p5" parent="lane_sys" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF4EA;strokeColor=#4F8054;strokeWidth=2;fontSize=13;align=center;verticalAlign=middle;spacing=7;" value="Consolidar resultados financieros&lt;br&gt;del período y registrar liquidación" vertex="1">
+          <mxGeometry height="75" width="270" x="335" y="755" as="geometry" />
+        </mxCell>
+        <mxCell id="ex" parent="lane_sys" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCEDE7;strokeColor=#A97924;strokeWidth=2;fontSize=12;align=center;verticalAlign=middle;spacing=6;" value="Excepción: período previamente cerrado,&lt;br&gt;ingresos incompletos/inconsistentes&lt;br&gt;o comisión no definida" vertex="1">
+          <mxGeometry height="100" width="250" x="660" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="end" parent="lane_sys" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#F5E7E7;strokeColor=#A65A5A;strokeWidth=3;" value="" vertex="1">
+          <mxGeometry height="36" width="36" x="450" y="870" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="s" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4A78A8;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;" target="a1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="a1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4A78A8;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;" target="a2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="a2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4A78A8;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;" target="v1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="v1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#A97924;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;" target="p1" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="v1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#A97924;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;" target="ex" value="Sí">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1275" y="300" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="p1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4F8054;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;" target="v2" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="800" y="242.5" />
+              <mxPoint x="800" y="442.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="v2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#A97924;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;" target="v3" value="Sí">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="v2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#A97924;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;" target="a3" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="a3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4A78A8;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;" target="p2" value="Corregir y validar">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="v3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#A97924;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;" target="p3" value="Sí">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="v3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#A97924;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;" target="a4" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="a4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#A97924;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;" target="ex" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1275" y="720" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="p3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4F8054;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;" target="p4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="p4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4F8054;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;" target="p5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="1" source="p5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4F8054;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;" target="end" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" edge="1" parent="1" source="ex" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#A97924;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;" target="end" value="Fin con excepción">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="foot" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#435466;whiteSpace=wrap;" value="Los flujos y validaciones representan el escenario de análisis; los criterios específicos deben confirmarse con las RN y el SRS vigente." vertex="1">
+          <mxGeometry height="35" width="1320" x="90" y="1025" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

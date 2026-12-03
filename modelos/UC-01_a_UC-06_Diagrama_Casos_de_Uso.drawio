@@ -1,0 +1,79 @@
+<mxfile host="app.diagrams.net" agent="ChatGPT">
+  <diagram id="CASOS_USO_DAS" name="DAS-05 Casos de uso">
+    <mxGraphModel dx="1792" dy="898" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=22;fontStyle=1;fontColor=#17365D;" value="5. ANÁLISIS FUNCIONAL – DIAGRAMA UML DE CASOS DE USO" vertex="1">
+          <mxGeometry height="42" width="1180" x="160" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=13;fontColor=#526579;" value="Sistema Web de Gestión Inmobiliaria | Cobertura de los seis módulos definidos en las fichas UC-01 a UC-06" vertex="1">
+          <mxGeometry height="28" width="1140" x="180" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#39834B;strokeWidth=2.5;fontColor=#174D25;fontSize=16;verticalAlign=top;align=center;spacingTop=12;" value="&lt;b&gt;SISTEMA WEB DE GESTIÓN INMOBILIARIA&lt;/b&gt;" vertex="1">
+          <mxGeometry height="645" width="900" x="390" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="owner" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#DCEBFA;strokeColor=#3676B8;fontColor=#17365D;fontSize=14;" value="Propietario" vertex="1">
+          <mxGeometry height="130" width="90" x="125" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="admin" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#DCEBFA;strokeColor=#3676B8;fontColor=#17365D;fontSize=14;" value="Administrador&lt;br&gt;Externo" vertex="1">
+          <mxGeometry height="140" width="110" x="125" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="uc1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#3676B8;strokeWidth=2;fontColor=#17365D;fontSize=13;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;UC-01&lt;/b&gt;&lt;br&gt;Registrar propiedad&lt;br&gt;&lt;font style=&#39;font-size:10px&#39;&gt;HU-01 · RF-01, RF-02, RF-03&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="300" x="475" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="uc2" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#3676B8;strokeWidth=2;fontColor=#17365D;fontSize=13;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;UC-02&lt;/b&gt;&lt;br&gt;Gestionar contratos&lt;br&gt;&lt;font style=&#39;font-size:10px&#39;&gt;HU-03 · RF-06, RF-07, RF-08&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="300" x="900" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="uc3" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#3676B8;strokeWidth=2;fontColor=#17365D;fontSize=13;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;UC-03&lt;/b&gt;&lt;br&gt;Gestionar inventario valorizado&lt;br&gt;&lt;font style=&#39;font-size:10px&#39;&gt;HU-05 · RF-10, RF-11&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="300" x="475" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="uc4" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#3676B8;strokeWidth=2;fontColor=#17365D;fontSize=13;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;UC-04&lt;/b&gt;&lt;br&gt;Registrar ingresos y egresos&lt;br&gt;&lt;font style=&#39;font-size:10px&#39;&gt;HU-06 · RF-12, RF-13&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="300" x="900" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="uc5" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#3676B8;strokeWidth=2;fontColor=#17365D;fontSize=13;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;UC-05&lt;/b&gt;&lt;br&gt;Gestionar informes mensuales&lt;br&gt;&lt;font style=&#39;font-size:10px&#39;&gt;HU-07 · RF-14&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="300" x="475" y="585" as="geometry" />
+        </mxCell>
+        <mxCell id="uc6" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#3676B8;strokeWidth=2;fontColor=#17365D;fontSize=13;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;UC-06&lt;/b&gt;&lt;br&gt;Generar reportes y cierre mensual&lt;br&gt;&lt;font style=&#39;font-size:10px&#39;&gt;HU-08, HU-09, HU-10 · RF-15, RF-16, RF-17, RF-18, RF-21&lt;/font&gt;" vertex="1">
+          <mxGeometry height="105" width="300" x="900" y="585" as="geometry" />
+        </mxCell>
+        <mxCell id="owner_1" edge="1" parent="1" source="owner" style="endArrow=none;html=1;rounded=0;strokeColor=#3676B8;strokeWidth=1.5;" target="uc1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="owner_2" edge="1" parent="1" source="owner" style="endArrow=none;html=1;rounded=0;strokeColor=#3676B8;strokeWidth=1.5;" target="uc2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="owner_3" edge="1" parent="1" source="owner" style="endArrow=none;html=1;rounded=0;strokeColor=#3676B8;strokeWidth=1.5;" target="uc3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="owner_4" edge="1" parent="1" source="owner" style="endArrow=none;html=1;rounded=0;strokeColor=#3676B8;strokeWidth=1.5;" target="uc4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="owner_5" edge="1" parent="1" source="owner" style="endArrow=none;html=1;rounded=0;strokeColor=#3676B8;strokeWidth=1.5;" target="uc6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="admin_1" edge="1" parent="1" source="admin" style="endArrow=none;html=1;rounded=0;strokeColor=#C58B32;strokeWidth=1.5;" target="uc1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="admin_2" edge="1" parent="1" source="admin" style="endArrow=none;html=1;rounded=0;strokeColor=#C58B32;strokeWidth=1.5;" target="uc2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="admin_3" edge="1" parent="1" source="admin" style="endArrow=none;html=1;rounded=0;strokeColor=#C58B32;strokeWidth=1.5;" target="uc3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="admin_4" edge="1" parent="1" source="admin" style="endArrow=none;html=1;rounded=0;strokeColor=#C58B32;strokeWidth=1.5;" target="uc4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="admin_5" edge="1" parent="1" source="admin" style="endArrow=none;html=1;rounded=0;strokeColor=#C58B32;strokeWidth=1.5;" target="uc5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F7F9FC;strokeColor=#AAB7C4;fontSize=11;align=left;spacing=8;" value="&lt;b&gt;ACTORES&lt;/b&gt;&lt;br&gt;&lt;font color=&#39;#3676B8&#39;&gt;Azul: Propietario&lt;/font&gt;&lt;br&gt;&lt;font color=&#39;#C58B32&#39;&gt;Naranja: Administrador Externo&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="260" x="80" y="830" as="geometry" />
+        </mxCell>
+        <mxCell id="note" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#526579;whiteSpace=wrap;" value="Nota: las asociaciones representan la participación de los actores indicada en las fichas UC-01 a UC-06. No se agregan relaciones «include» o «extend» porque las fichas proporcionadas no las especifican." vertex="1">
+          <mxGeometry height="45" width="900" x="390" y="852.5" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
