@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PANT-05 · Ingresos y egresos</title>
+<link rel="stylesheet" href="assets/estilos.css">
+</head>
+<body data-pantalla="PANT-05">
+<header class="topbar">
+  <a class="marca" href="index.html">
+    <span class="logo">G2</span>
+    <span><strong>Gestión Inmobiliaria</strong><small>Prototipo de interfaz · borrador estático</small></span>
+  </a>
+  <div class="topbar-acciones">
+    <label>Período<select data-periodo><option>Noviembre 2026</option><option>Octubre 2026</option></select></label>
+    <span class="rol"><span class="punto"></span><span class="nombre-rol">Administrador temporal</span></span>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="lateral" data-nav></aside>
+  <main class="contenido">
+    <div class="migas">Prototipo / <b>PANT-05</b></div>
+    <div class="cabecera-pantalla">
+      <div>
+        <h1>Ingresos y egresos por propiedad</h1>
+        <p class="sub">PANT-05 · <b>Administrador</b> · <code>RF-12, RF-13</code> · <code>RNF-02, RNF-03</code> · <code>UC-04</code> · API-09</p>
+      </div>
+      <div class="acciones">
+        <div class="campo">
+          <label for="mov-propiedad">Propiedad</label>
+          <select id="mov-propiedad">
+            <option value="PROP-01">PROP-01 · Departamento Norte 101</option>
+            <option value="PROP-03">PROP-03 · Casa Familiar Cumbayá</option>
+            <option value="PROP-06">PROP-06 · Suite La Carolina</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div id="estado-periodo" class="aviso info mb2"></div>
+
+    <div class="rejilla k4">
+      <div class="tarjeta kpi"><div class="etiqueta">Ingresos</div><div class="valor" id="mov-ingresos">—</div><div class="detalle">Noviembre 2026</div></div>
+      <div class="tarjeta kpi"><div class="etiqueta">Egresos</div><div class="valor" id="mov-egresos">—</div><div class="detalle">Con prorrateo aplicado</div></div>
+      <div class="tarjeta kpi"><div class="etiqueta">Comisión</div><div class="valor" id="mov-comision">—</div><div class="detalle">Según contrato (RN-01)</div></div>
+      <div class="tarjeta kpi positivo"><div class="etiqueta">Utilidad neta</div><div class="valor" id="mov-utilidad">—</div><div class="detalle">RN-02</div></div>
+    </div>
+
+    <div class="rejilla k2-ancha mt2">
+      <form class="tarjeta" id="form-movimiento" data-tipo="INGRESO" novalidate>
+        <div class="cabeza"><h2>Registrar movimiento</h2><span class="nota">Período abierto</span></div>
+        <div class="cuerpo">
+          <div class="interruptor mb2">
+            <button type="button" class="activo" data-tipo-mov="INGRESO">Ingreso</button>
+            <button type="button" data-tipo-mov="EGRESO">Egreso</button>
+          </div>
+
+          <div class="formulario f2">
+            <div class="campo">
+              <label for="mov-fecha">Fecha</label>
+              <input id="mov-fecha" type="date" value="2026-11-20">
+            </div>
+            <div class="campo">
+              <label for="mov-categoria">Categoría</label>
+              <select id="mov-categoria"></select>
+            </div>
+            <div class="campo">
+              <label for="mov-monto">Monto (USD)</label>
+              <input id="mov-monto" type="number" min="0" step="0.01" placeholder="0.00">
+              <span class="ayuda">Se guarda con dos decimales exactos (RNF-02)</span>
+            </div>
+            <div class="campo">
+              <label for="mov-prorrateo">Prorrateo (%)</label>
+              <input id="mov-prorrateo" type="number" min="1" max="100" step="1" value="100">
+              <span class="ayuda">Para servicios compartidos entre unidades</span>
+            </div>
+            <div class="campo ancho">
+              <label for="mov-descripcion">Descripción</label>
+              <input id="mov-descripcion" type="text" placeholder="Ej.: Planilla de luz de noviembre">
+            </div>
+            <div class="campo ancho">
+              <label>Comprobante (opcional)</label>
+              <label class="archivo" for="mov-comprobante">
+                <span class="icono">🧾</span>
+                <span class="texto"><b>Adjuntar factura o recibo</b><br>PDF o imagen · máximo 10 MB</span>
+                <input id="mov-comprobante" type="file" accept="application/pdf,image/*">
+              </label>
+            </div>
+          </div>
+
+          <div class="acciones mt2">
+            <button class="btn primario" id="btn-guardar-mov" type="submit">Guardar movimiento</button>
+            <button class="btn" type="reset">Limpiar</button>
+          </div>
+          <div id="aviso-flotante" class="aviso oculto mt2"></div>
+        </div>
+      </form>
+
+      <div class="tarjeta">
+        <div class="cabeza"><h2>Movimientos de noviembre</h2><span class="nota">Período consultado</span></div>
+        <div class="cuerpo">
+          <div class="tabla-envoltura">
+            <table class="tabla">
+              <thead><tr><th>Fecha</th><th>Tipo</th><th>Categoría</th><th>Detalle</th><th class="num">Monto</th></tr></thead>
+              <tbody id="mov-lista"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rejilla k2 mt2">
+      <div class="tarjeta">
+        <div class="cabeza"><h2>Categorías del dominio</h2></div>
+        <div class="cuerpo">
+          <p style="font-size:.83rem"><b>Ingresos:</b> CANON_RENTA · RESERVA_TEMPORAL · OTRO</p>
+          <p style="font-size:.83rem"><b>Egresos:</b> LUZ · AGUA · ALICUOTA · INTERNET · TELEFONO · MANTENIMIENTO · REPOSICION_INVENTARIO · OTRO</p>
+          <p class="gris" style="font-size:.8rem">Restricción <code>CHECK</code> de <code>movimientos_financieros.categoria</code> en <code>database/init.sql</code>.</p>
+        </div>
+      </div>
+      <div class="tarjeta">
+        <div class="cabeza"><h2>Bloqueo por cierre</h2><span class="nota">RNF-03</span></div>
+        <div class="cuerpo">
+          <p style="font-size:.84rem">Pruebe cambiar la propiedad a <b>PROP-03</b> (noviembre ya cerrado): el formulario se deshabilita y el sistema explica que el trigger rechazaría la escritura con un error 409.</p>
+          <div class="aviso ok mt1"><span class="icono">✓</span><div><strong>Doble control</strong>Validación en la aplicación + trigger <code>trg_bloqueo_movimientos_cerrados</code> en PostgreSQL.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="pie-traza">
+      <span><b>PANT-05</b> · Administrador / registrar ingresos y egresos</span>
+      <span><b>Elementos:</b> formulario por categoría, comprobante, período visible</span>
+      <span><b>RF:</b> RF-12, RF-13 · <b>RNF:</b> RNF-02, RNF-03 · <b>UC:</b> UC-04</span>
+    </p>
+  </main>
+</div>
+<script src="assets/datos.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

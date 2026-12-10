@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PANT-03 · Registrar contrato</title>
+<link rel="stylesheet" href="assets/estilos.css">
+</head>
+<body data-pantalla="PANT-03">
+<header class="topbar">
+  <a class="marca" href="index.html">
+    <span class="logo">G2</span>
+    <span><strong>Gestión Inmobiliaria</strong><small>Prototipo de interfaz · borrador estático</small></span>
+  </a>
+  <div class="topbar-acciones">
+    <label>Período<select data-periodo><option>Noviembre 2026</option><option>Octubre 2026</option></select></label>
+    <span class="rol"><span class="punto"></span><span class="nombre-rol">Administrador temporal</span></span>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="lateral" data-nav></aside>
+  <main class="contenido">
+    <div class="migas">Prototipo / <b>PANT-03</b></div>
+    <div class="cabecera-pantalla">
+      <div>
+        <h1>Registrar contrato notarizado</h1>
+        <p class="sub">PANT-03 · <b>Administrador</b> · <code>RF-06–RF-08</code> · <code>RNF-04</code> · <code>UC-02</code> · API-05</p>
+      </div>
+      <div class="acciones"><a class="btn" href="PANT-02_Detalle_Propiedad.html">Volver al detalle</a></div>
+    </div>
+
+    <div class="rejilla k2-ancha">
+      <form class="tarjeta" id="form-contrato" novalidate>
+        <div class="cabeza"><h2>Datos del contrato</h2><span class="nota">Los campos con * son obligatorios</span></div>
+        <div class="cuerpo">
+          <div class="formulario f2">
+            <div class="campo ancho">
+              <label for="propiedad">Propiedad <span class="req">*</span></label>
+              <select id="propiedad">
+                <option>PROP-03 · Casa Familiar Cumbayá</option>
+                <option>PROP-04 · Local Comercial Centro 1</option>
+                <option>PROP-07 · Departamento Valle 201</option>
+                <option>PROP-05 · Local Comercial Centro 2 (libre)</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="tipo-contrato">Tipo de contrato <span class="req">*</span></label>
+              <select id="tipo-contrato">
+                <option value="RENTA_TRADICIONAL">Renta tradicional</option>
+                <option value="ADMINISTRACION_TEMPORAL">Administración temporal</option>
+                <option value="ANTICRESIS">Anticresis</option>
+              </select>
+              <span class="ayuda">RN-03 · define la modalidad de la propiedad</span>
+            </div>
+
+            <div class="campo">
+              <label for="comision">Comisión del administrador <span class="req">*</span></label>
+              <select id="comision">
+                <option value="20">20 %</option>
+                <option value="25" selected>25 %</option>
+                <option value="30">30 %</option>
+              </select>
+              <span class="ayuda">RN-01 · solo 20, 25 o 30 %</span>
+            </div>
+
+            <div class="campo">
+              <label for="fecha-inicio">Fecha de inicio <span class="req">*</span></label>
+              <input id="fecha-inicio" type="date" value="2027-02-01">
+              <span class="error"></span>
+            </div>
+
+            <div class="campo">
+              <label for="fecha-fin">Fecha de fin <span class="req">*</span></label>
+              <input id="fecha-fin" type="date" value="2028-01-31">
+              <span class="error"></span>
+            </div>
+
+            <div class="campo">
+              <label for="canon">Canon mensual (USD) <span class="req">*</span></label>
+              <input id="canon" type="number" min="0" step="0.01" value="650.00">
+              <span class="error"></span>
+            </div>
+
+            <div class="campo">
+              <label for="garantia">Garantía de anticresis (USD)</label>
+              <input id="garantia" type="number" min="0" step="0.01" value="0.00">
+              <span class="ayuda">Solo aplica si el tipo es anticresis</span>
+            </div>
+
+            <div class="campo">
+              <label for="aviso">Días de aviso de vencimiento</label>
+              <input id="aviso" type="number" min="0" step="1" value="30">
+              <span class="ayuda">PD-01 pendiente de validar con el cliente (15 o 30)</span>
+            </div>
+
+            <div class="campo ancho">
+              <label>Contrato notarizado en PDF <span class="req">*</span></label>
+              <label class="archivo" for="archivo-contrato">
+                <span class="icono">📄</span>
+                <span class="texto"><b>Seleccionar archivo PDF</b><br>Máximo 10 MB · se validará por firma del archivo, no por extensión</span>
+                <input id="archivo-contrato" type="file" accept="application/pdf">
+              </label>
+              <span class="ayuda" id="archivo-salida">Ningún archivo seleccionado</span>
+            </div>
+
+            <div class="campo ancho">
+              <label for="observaciones">Observaciones</label>
+              <textarea id="observaciones" rows="2" placeholder="Cláusulas particulares, condiciones de entrega, etc."></textarea>
+            </div>
+          </div>
+
+          <div class="acciones mt2">
+            <button class="btn primario" type="submit">Registrar contrato</button>
+            <button class="btn" type="reset" data-accion="prototipo">Limpiar</button>
+          </div>
+          <div id="aviso-flotante" class="aviso oculto mt2"></div>
+        </div>
+      </form>
+
+      <div>
+        <div class="tarjeta">
+          <div class="cabeza"><h2>Validaciones previstas</h2><span class="nota">API-05</span></div>
+          <div class="cuerpo">
+            <dl class="lista-datos">
+              <div><dt>Archivo</dt><dd>Solo PDF ≤ 10 MB</dd></div>
+              <div><dt>Fechas</dt><dd>fin ≥ inicio</dd></div>
+              <div><dt>Canon</dt><dd>≥ 0</dd></div>
+              <div><dt>Comisión</dt><dd>20 / 25 / 30 %</dd></div>
+              <div><dt>Metadatos</dt><dd>ruta + nombre + SHA-256</dd></div>
+              <div><dt>Respuesta</dt><dd>201 · 400 · 413 · 415 · 409</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="tarjeta mt2">
+          <div class="cabeza"><h2>Reglas de negocio aplicadas</h2></div>
+          <div class="cuerpo">
+            <p><span class="badge info sin">RN-01</span> La comisión se define en el contrato y va del 20 al 30 %.</p>
+            <p><span class="badge info sin">RN-04</span> Un nuevo contrato conserva el historial contractual.</p>
+            <p><span class="badge info sin">RN-05</span> El contrato se almacena como PDF notarizado y no se sobrescribe.</p>
+            <p><span class="badge info sin">RN-06</span> Solo el propietario y el administrador asignado acceden al documento.</p>
+          </div>
+        </div>
+
+        <div class="tarjeta mt2">
+          <div class="cabeza"><h2>Documento fuente</h2></div>
+          <div class="cuerpo">
+            <div class="aviso info"><span class="icono">i</span><div><strong>Sin carga real</strong>Este borrador no sube archivos ni escribe en la base de datos. El selector solo demuestra la validación de tipo y tamaño.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="pie-traza">
+      <span><b>PANT-03</b> · Administrador / registrar contrato notarizado</span>
+      <span><b>Elementos:</b> fechas, canon, comisión, selector PDF ≤ 10 MB, validaciones en línea</span>
+      <span><b>RF:</b> RF-06–RF-08 · <b>RNF:</b> RNF-04 · <b>UC:</b> UC-02</span>
+    </p>
+  </main>
+</div>
+<script src="assets/datos.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

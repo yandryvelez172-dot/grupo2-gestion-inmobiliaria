@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PANT-04 · Inventario y acta de entrega</title>
+<link rel="stylesheet" href="assets/estilos.css">
+</head>
+<body data-pantalla="PANT-04">
+<header class="topbar">
+  <a class="marca" href="index.html">
+    <span class="logo">G2</span>
+    <span><strong>Gestión Inmobiliaria</strong><small>Prototipo de interfaz · borrador estático</small></span>
+  </a>
+  <div class="topbar-acciones">
+    <label>Período<select data-periodo><option>Noviembre 2026</option><option>Octubre 2026</option></select></label>
+    <span class="rol"><span class="punto"></span><span class="nombre-rol">Administrador temporal</span></span>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="lateral" data-nav></aside>
+  <main class="contenido">
+    <div class="migas">Prototipo / PANT-02 / <b>PANT-04</b></div>
+    <div class="cabecera-pantalla">
+      <div>
+        <h1>Inventario valorizado y acta de entrega</h1>
+        <p class="sub">PANT-04 · <b>Administrador</b> · <code>RF-10, RF-11</code> · <code>RNF-02</code> · <code>UC-03</code> · API-08</p>
+      </div>
+      <div class="acciones">
+        <a class="btn" href="PANT-02_Detalle_Propiedad.html">Volver al detalle</a>
+        <button class="btn primario" id="btn-acta" type="button">Generar acta de entrega (PDF)</button>
+      </div>
+    </div>
+
+    <div class="rejilla k4">
+      <div class="tarjeta">
+        <div class="cuerpo ficha-propiedad">
+          <div class="miniatura">🏢</div>
+          <div>
+            <div class="principal">Departamento Norte 101</div>
+            <div class="secundario">PROP-01 · Av. República y Eloy Alfaro</div>
+          </div>
+        </div>
+      </div>
+      <div class="tarjeta kpi"><div class="etiqueta">Bienes registrados</div><div class="valor">6</div><div class="detalle">5 líneas de inventario</div></div>
+      <div class="tarjeta kpi"><div class="etiqueta">Estado del acta</div><div class="valor" style="font-size:1.1rem">Entregada</div><div class="detalle">Acta firmada el 01-06-2026</div></div>
+      <div class="tarjeta kpi positivo"><div class="etiqueta">Valor total</div><div class="valor" id="kpi-valor-inventario">$2.320,00</div><div class="detalle">Suma de cantidad × precio</div></div>
+    </div>
+
+    <div class="rejilla k2-ancha mt2">
+      <div class="tarjeta">
+        <div class="cabeza">
+          <h2>Inventario editable</h2>
+          <span class="nota">Cantidad y precio recalculan en vivo</span>
+        </div>
+        <div class="cuerpo">
+          <div class="aviso info mb2">
+            <span class="icono">i</span>
+            <div><strong>Valorización automática</strong>Cada cambio en cantidad o precio actualiza el subtotal y el total. En producción lo validaría la API-08 (cantidad &gt; 0, precio ≥ 0) y lo almacenaría <code>inventario_items</code>.</div>
+          </div>
+          <div id="tabla-inventario-editable" class="tabla-envoltura"></div>
+          <p class="ayuda gris mt2">Estado del bien: NUEVO · BUENO · REGULAR · DAÑADO · DADO_DE_BAJA (dominio de <code>inventario_items.estado</code>).</p>
+        </div>
+      </div>
+
+      <div>
+        <div class="tarjeta">
+          <div class="cabeza"><h2>Acta de entrega</h2><span class="nota">RN-16</span></div>
+          <div class="cuerpo">
+            <p class="gris" style="font-size:.83rem">El acta se genera desde el inventario vigente e incluye:</p>
+            <dl class="lista-datos">
+              <div><dt>Propiedad</dt><dd>PROP-01</dd></div>
+              <div><dt>Fecha</dt><dd>01-06-2026</dd></div>
+              <div><dt>Bienes</dt><dd>6 unidades</dd></div>
+              <div><dt>Valor</dt><dd id="acta-valor">$2.320,00</dd></div>
+              <div class="ancho"><dt>Firmas</dt><dd>Propietario · Administrador</dd></div>
+            </dl>
+            <div class="aviso alerta mt2">
+              <span class="icono">!</span>
+              <div><strong>Salvedad registrada</strong>Dos colchones en estado REGULAR y una silla con reparación pendiente (inventario de PROP-03).</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tarjeta mt2">
+          <div class="cabeza"><h2>Reglas aplicadas</h2></div>
+          <div class="cuerpo">
+            <p><span class="badge info sin">RN-15</span> Toda propiedad debe tener su inventario valorizado antes de la entrega.</p>
+            <p><span class="badge info sin">RN-16</span> El acta se genera en PDF imprimible con las firmas de recepción.</p>
+            <p><span class="badge info sin">RNF-02</span> Los importes usan <code>NUMERIC(12,2)</code>: sin error de redondeo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="pie-traza">
+      <span><b>PANT-04</b> · Administrador / inventario y acta de entrega</span>
+      <span><b>Elementos:</b> tabla editable, valorización, generación de acta en PDF</span>
+      <span><b>RF:</b> RF-10, RF-11 · <b>RNF:</b> RNF-02 · <b>UC:</b> UC-03</span>
+    </p>
+  </main>
+</div>
+
+<div id="aviso-flotante" class="aviso oculto" style="position:fixed;right:1.2rem;bottom:1.2rem;max-width:420px;z-index:50;box-shadow:0 10px 30px rgba(11,37,69,.18)"></div>
+<script src="assets/datos.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
