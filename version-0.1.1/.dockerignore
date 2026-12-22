@@ -1,0 +1,9 @@
+.env
+.git
+.gitignore
+.dockerignore
+server/storage/data/*.json
+!server/storage/data/.gitkeep
+server/storage/documentos/contratos/*
+server/storage/documentos/comprobantes/*
+server/storage/documentos/actas/*

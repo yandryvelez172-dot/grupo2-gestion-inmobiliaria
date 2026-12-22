@@ -1,0 +1,6 @@
+.env
+server/storage/data/*.json
+server/storage/documentos/contratos/*
+server/storage/documentos/comprobantes/*
+server/storage/documentos/actas/*
+!server/storage/documentos/**/.gitkeep
