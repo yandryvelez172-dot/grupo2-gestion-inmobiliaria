@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PANT-01 · Portafolio de propiedades</title>
+<link rel="stylesheet" href="assets/estilos.css">
+</head>
+<body data-pantalla="PANT-01">
+<header class="topbar">
+  <a class="marca" href="index.html">
+    <span class="logo">G2</span>
+    <span><strong>Gestión Inmobiliaria</strong><small>Prototipo de interfaz · borrador estático</small></span>
+  </a>
+  <div class="topbar-acciones">
+    <label>Período<select data-periodo><option>Noviembre 2026</option><option>Octubre 2026</option></select></label>
+    <span class="rol"><span class="punto"></span><span class="nombre-rol">Propietario</span></span>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="lateral" data-nav></aside>
+  <main class="contenido">
+    <div class="migas">Prototipo / <b>PANT-01</b></div>
+    <div class="cabecera-pantalla">
+      <div>
+        <h1>Portafolio de propiedades</h1>
+        <p class="sub">PANT-01 · <b>Propietario</b> · <code>RF-01–RF-05</code> · <code>RNF-01</code> · <code>UC-01</code> · API-01</p>
+      </div>
+      <div class="acciones">
+        <a class="btn" href="PANT-04_Inventario.html">Inventario</a>
+        <a class="btn primario" href="PANT-03_Contrato.html">+ Registrar propiedad</a>
+      </div>
+    </div>
+
+    <div class="rejilla k4">
+      <div class="tarjeta kpi">
+        <div class="etiqueta">Propiedades activas</div>
+        <div class="valor" id="kpi-activas">—</div>
+        <div class="detalle">Renta tradicional, temporal y anticresis</div>
+      </div>
+      <div class="tarjeta kpi">
+        <div class="etiqueta">Ingresos del período</div>
+        <div class="valor" id="kpi-ingresos">—</div>
+        <div class="detalle">Noviembre 2026 · 3 propiedades con movimientos</div>
+      </div>
+      <div class="tarjeta kpi">
+        <div class="etiqueta">Egresos del período</div>
+        <div class="valor" id="kpi-egresos">—</div>
+        <div class="detalle">Servicios, alícuota y mantenimiento</div>
+      </div>
+      <div class="tarjeta kpi positivo">
+        <div class="etiqueta">Utilidad neta estimada</div>
+        <div class="valor" id="kpi-utilidad">—</div>
+        <div class="detalle">Ingresos − egresos − comisión (RN-02)</div>
+        <div class="barra"><span id="barra-utilidad" style="width:40%"></span></div>
+      </div>
+    </div>
+
+    <div class="rejilla k2-ancha mt2">
+      <div class="tarjeta">
+        <div class="cabeza">
+          <h2>Propiedades</h2>
+          <span class="nota" id="contador-propiedades">—</span>
+        </div>
+        <div class="cuerpo">
+          <div class="formulario f3 mb2">
+            <div class="campo">
+              <label for="filtro-texto">Buscar</label>
+              <input id="filtro-texto" type="search" placeholder="Código, nombre o dirección">
+            </div>
+            <div class="campo">
+              <label for="filtro-modalidad">Modalidad de explotación</label>
+              <select id="filtro-modalidad">
+                <option value="">Todas</option>
+                <option value="RENTA_TRADICIONAL">Renta tradicional</option>
+                <option value="RENTA_TEMPORAL">Renta temporal</option>
+                <option value="ANTICRESIS">Anticresis</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="filtro-estado">Disponibilidad</label>
+              <select id="filtro-estado">
+                <option value="">Todas</option>
+                <option value="OCUPADA">Ocupadas</option>
+                <option value="DISPONIBLE">Libres o en mantenimiento</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="tabla-envoltura">
+            <table class="tabla">
+              <thead>
+                <tr>
+                  <th>Propiedad</th><th>Modalidad</th><th>Tipo</th>
+                  <th class="num">Canon</th><th class="num">Comisión</th>
+                  <th>Contrato vence</th><th></th>
+                </tr>
+              </thead>
+              <tbody id="cuerpo-propiedades"></tbody>
+            </table>
+          </div>
+          <div id="sin-resultados" class="aviso alerta mt2 oculto"><span class="icono">!</span><div>Ningún resultado con esos filtros. Ajuste la búsqueda.</div></div>
+        </div>
+      </div>
+
+      <div class="tarjeta">
+        <div class="cabeza"><h2>Alertas de vencimiento</h2><span class="nota">RN-09 · RF-09</span></div>
+        <div class="cuerpo" id="alertas-vencimiento"></div>
+      </div>
+    </div>
+
+    <p class="pie-traza">
+      <span><b>PANT-01</b> · Propietario / ver portafolio y estado de cada propiedad</span>
+      <span><b>Validaciones:</b> filtros por modalidad y estado, mensajes de error</span>
+      <span><b>RF:</b> RF-01–RF-05 · <b>RNF:</b> RNF-01 · <b>UC:</b> UC-01</span>
+      <span><b>Datos:</b> database/init.sql</span>
+    </p>
+  </main>
+</div>
+
+<div id="aviso-flotante" class="aviso oculto" style="position:fixed;right:1.2rem;bottom:1.2rem;max-width:420px;z-index:50;box-shadow:0 10px 30px rgba(11,37,69,.18)"></div>
+<script src="assets/datos.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

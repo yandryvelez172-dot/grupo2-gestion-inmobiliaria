@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prototipo de interfaz — Sistema Web de Gestión Inmobiliaria</title>
+<link rel="stylesheet" href="assets/estilos.css">
+</head>
+<body data-pantalla="">
+<header class="topbar">
+  <a class="marca" href="index.html">
+    <span class="logo">G2</span>
+    <span><strong>Gestión Inmobiliaria</strong><small>Prototipo de interfaz · borrador estático</small></span>
+  </a>
+  <div class="topbar-acciones">
+    <label>Período
+      <select data-periodo>
+        <option>Noviembre 2026</option>
+        <option>Octubre 2026</option>
+        <option>Septiembre 2026</option>
+      </select>
+    </label>
+    <label>Sesión
+      <select data-rol>
+        <option>Propietario</option>
+        <option>Administrador temporal</option>
+        <option>Administrador del sistema</option>
+      </select>
+    </label>
+    <span class="rol"><span class="punto"></span><span class="nombre-rol">Propietario</span></span>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="lateral" data-nav></aside>
+  <main class="contenido">
+    <section class="portada">
+      <span class="sello">Borrador · no conecta a backend</span>
+      <h1>Interfaz del Sistema Web de Gestión Inmobiliaria</h1>
+      <p class="bajada">
+        Seis pantallas navegables que corresponden a <b>PANT-01 … PANT-06</b> del DADS §8.
+        Los datos reproducen el estado de <code>database/init.sql</code> (3 usuarios y 10 propiedades)
+        y las reglas RN-01…RN-18 del SRS. Sirve para presentar la estructura, los campos y las
+        validaciones; no ejecuta lógica de negocio.
+      </p>
+
+      <div class="rejilla k4 mt3">
+        <div class="tarjeta kpi"><div class="etiqueta">Pantallas</div><div class="valor">6</div><div class="detalle">PANT-01 a PANT-06</div></div>
+        <div class="tarjeta kpi"><div class="etiqueta">Requisitos cubiertos</div><div class="valor">18 RF</div><div class="detalle">+ 6 RNF en la traza</div></div>
+        <div class="tarjeta kpi"><div class="etiqueta">Propiedades de ejemplo</div><div class="valor">10</div><div class="detalle">PROP-01 … PROP-10</div></div>
+        <div class="tarjeta kpi"><div class="etiqueta">Roles</div><div class="valor">3</div><div class="detalle">Propietario, admin. temporal, admin. sistema</div></div>
+      </div>
+
+      <h2 class="mt3 mb1">Pantallas del prototipo</h2>
+      <div class="pantallas">
+        <a class="pantalla-card" href="PANT-01_Propiedades.html">
+          <div class="id">PANT-01</div>
+          <h3>Portafolio de propiedades</h3>
+          <p>Tabla de las 10 propiedades con filtros por modalidad y estado, indicadores del período y alertas de vencimiento contractual.</p>
+          <div class="meta"><span class="badge info sin">RF-01 a RF-05</span><span class="badge neutro sin">UC-01</span><span class="badge neutro sin">Propietario</span></div>
+        </a>
+        <a class="pantalla-card" href="PANT-02_Detalle_Propiedad.html">
+          <div class="id">PANT-02</div>
+          <h3>Detalle de propiedad</h3>
+          <p>Ficha, contratos con su PDF, inventario valorizado y movimientos del período, en pestañas.</p>
+          <div class="meta"><span class="badge info sin">RF-03, RF-05, RF-08, RF-10</span><span class="badge neutro sin">UC-01</span></div>
+        </a>
+        <a class="pantalla-card" href="PANT-03_Contrato.html">
+          <div class="id">PANT-03</div>
+          <h3>Registrar contrato</h3>
+          <p>Formulario con fechas, canon, garantía, comisión, carga de PDF de máximo 10 MB y validaciones en línea.</p>
+          <div class="meta"><span class="badge info sin">RF-06 a RF-08</span><span class="badge info sin">RNF-04</span><span class="badge neutro sin">UC-02</span></div>
+        </a>
+        <a class="pantalla-card" href="PANT-04_Inventario.html">
+          <div class="id">PANT-04</div>
+          <h3>Inventario y acta de entrega</h3>
+          <p>Tabla editable con valorización en vivo y generación del acta de entrega en PDF.</p>
+          <div class="meta"><span class="badge info sin">RF-10, RF-11</span><span class="badge info sin">RNF-02</span><span class="badge neutro sin">UC-03</span></div>
+        </a>
+        <a class="pantalla-card" href="PANT-05_Movimientos.html">
+          <div class="id">PANT-05</div>
+          <h3>Ingresos y egresos</h3>
+          <p>Registro por categoría con comprobante, prorrateo de gastos compartidos y bloqueo cuando el período está cerrado.</p>
+          <div class="meta"><span class="badge info sin">RF-12, RF-13</span><span class="badge info sin">RNF-03</span><span class="badge neutro sin">UC-04</span></div>
+        </a>
+        <a class="pantalla-card" href="PANT-06_Cierre.html">
+          <div class="id">PANT-06</div>
+          <h3>Cierre mensual y reportes</h3>
+          <p>Resumen de comisión y utilidad neta, confirmación del cierre y exportación en PDF, Excel y CSV.</p>
+          <div class="meta"><span class="badge info sin">RF-15 a RF-18</span><span class="badge info sin">RNF-06</span><span class="badge neutro sin">UC-06</span></div>
+        </a>
+      </div>
+
+      <div class="rejilla k2 mt3">
+        <div class="tarjeta">
+          <div class="cabeza"><h2>Qué es real y qué es simulado</h2></div>
+          <div class="cuerpo">
+            <p><b>Real:</b> estructura de navegación, campos, catálogos, estados, reglas de validación visibles y cálculos aritméticos del prototipo (comisión 20/25/30 %, utilidad neta, inventario valorizado).</p>
+            <p><b>Simulado:</b> autenticación, persistencia, carga real de archivos, generación de PDF/XLSX/CSV, envío de formularios y bloqueo por trigger. Los botones muestran el mensaje que devolvería la API.</p>
+            <p class="gris">No requiere servidor: se abre con doble clic en <code>index.html</code>.</p>
+          </div>
+        </div>
+        <div class="tarjeta">
+          <div class="cabeza"><h2>Trazabilidad de este prototipo</h2></div>
+          <div class="cuerpo">
+            <p><b>Entrada:</b> DADS v0.1 §7 (API-01…API-11) y §8 (PANT-01…PANT-06); SRS §5.1 y §5.2; DAS UC-01…UC-06; <code>database/init.sql</code>.</p>
+            <p><b>Uso previsto:</b> evidencia de diseño de interfaz y guion para la validación con el cliente (ISO/IEC/IEEE 12207:2026, 6.4.11).</p>
+            <p><b>Pendiente:</b> sustituir estos HTML por los prototipos de Figma aprobados, o mantenerlos como wireframe navegable.</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="pie-traza">
+        <span><b>Grupo 2</b> · Modelos de Procesos de Desarrollo de Software</span>
+        <span><b>Documento base:</b> DADS v0.1 · §8 Diseño de interfaces de usuario</span>
+        <span><b>Fecha:</b> 09-12-2026</span>
+        <span><b>Estado:</b> borrador para presentación</span>
+      </p>
+    </section>
+  </main>
+</div>
+
+<div id="aviso-flotante" class="aviso oculto" style="position:fixed;right:1.2rem;bottom:1.2rem;max-width:420px;z-index:50;box-shadow:0 10px 30px rgba(11,37,69,.18)"></div>
+<script src="assets/datos.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

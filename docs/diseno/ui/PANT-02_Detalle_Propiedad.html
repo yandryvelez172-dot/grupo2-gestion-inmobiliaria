@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PANT-02 · Detalle de propiedad</title>
+<link rel="stylesheet" href="assets/estilos.css">
+</head>
+<body data-pantalla="PANT-02">
+<header class="topbar">
+  <a class="marca" href="index.html">
+    <span class="logo">G2</span>
+    <span><strong>Gestión Inmobiliaria</strong><small>Prototipo de interfaz · borrador estático</small></span>
+  </a>
+  <div class="topbar-acciones">
+    <label>Período<select data-periodo><option>Noviembre 2026</option><option>Octubre 2026</option></select></label>
+    <span class="rol"><span class="punto"></span><span class="nombre-rol">Propietario</span></span>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="lateral" data-nav></aside>
+  <main class="contenido">
+    <div class="migas">Prototipo / PANT-01 / <b>PANT-02</b></div>
+
+    <div class="cabecera-pantalla">
+      <div>
+        <h1 id="ficha-titulo">Propiedad</h1>
+        <p class="sub" id="ficha-sub">—</p>
+        <p class="sub">PANT-02 · <b>Propietario</b> · <code>RF-03, RF-05, RF-08, RF-10</code> · <code>UC-01</code> · API-01</p>
+      </div>
+      <div class="acciones">
+        <div class="campo">
+          <label for="selector-propiedad">Propiedad</label>
+          <select id="selector-propiedad"></select>
+        </div>
+        <a class="btn primario" href="PANT-03_Contrato.html">Registrar contrato</a>
+      </div>
+    </div>
+
+    <div class="rejilla k4">
+      <div class="tarjeta">
+        <div class="cuerpo ficha-propiedad">
+          <div class="miniatura">🏠</div>
+          <div><div class="etiqueta gris" style="font-size:.72rem;text-transform:uppercase;letter-spacing:.6px">Estado actual</div><div id="ficha-estado" class="mt1">—</div></div>
+        </div>
+      </div>
+      <div class="tarjeta kpi"><div class="etiqueta">Ingresos noviembre</div><div class="valor" id="kpi-detalle-ingresos">—</div><div class="detalle">Movimientos del período</div></div>
+      <div class="tarjeta kpi"><div class="etiqueta">Egresos noviembre</div><div class="valor" id="kpi-detalle-egresos">—</div><div class="detalle">Incluye gastos prorrateados</div></div>
+      <div class="tarjeta kpi positivo"><div class="etiqueta">Utilidad neta</div><div class="valor" id="kpi-detalle-utilidad">—</div><div class="detalle">Después de comisión</div></div>
+    </div>
+
+    <div class="rejilla k2-ancha mt2">
+      <div class="tarjeta">
+        <div class="cabeza"><h2>Datos de la propiedad</h2><span class="nota">MER-01 · tabla propiedades</span></div>
+        <div class="cuerpo">
+          <dl class="lista-datos" id="datos-propiedad"></dl>
+        </div>
+      </div>
+
+      <div class="tarjeta">
+        <div class="cabeza"><h2>Acciones disponibles</h2><span class="nota">Según rol (RNF-01)</span></div>
+        <div class="cuerpo">
+          <div class="acciones">
+            <a class="btn" href="PANT-04_Inventario.html">Editar inventario</a>
+            <a class="btn" href="PANT-05_Movimientos.html">Registrar movimiento</a>
+            <a class="btn" href="PANT-06_Cierre.html">Ver cierre del mes</a>
+            <a class="btn" data-accion="prototipo" href="#">Cambiar modalidad</a>
+          </div>
+          <div class="aviso info mt2">
+            <span class="icono">i</span>
+            <div><strong>Control de acceso</strong>El administrador solo ve las propiedades que tiene asignadas; el propietario ve todo su portafolio (RF-08, RNF-01).</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tarjeta mt2">
+      <div class="cabeza">
+        <h2>Historial de la propiedad</h2>
+        <span class="nota">Contratos, inventario y movimientos</span>
+      </div>
+      <div class="cuerpo">
+        <div class="pestanas" role="tablist">
+          <button role="tab" aria-selected="true" data-pestana="contratos">Contratos</button>
+          <button role="tab" aria-selected="false" data-pestana="inventario">Inventario valorizado</button>
+          <button role="tab" aria-selected="false" data-pestana="movimientos">Movimientos del período</button>
+        </div>
+
+        <div class="panel" data-panel="contratos"><div id="tabla-contratos" class="tabla-envoltura"></div></div>
+        <div class="panel" data-panel="inventario" hidden><div id="tabla-inventario" class="tabla-envoltura"></div></div>
+        <div class="panel" data-panel="movimientos" hidden><div id="tabla-movimientos" class="tabla-envoltura"></div></div>
+      </div>
+    </div>
+
+    <p class="pie-traza">
+      <span><b>PANT-02</b> · Propietario / consultar detalle, historial y documentos</span>
+      <span><b>RF:</b> RF-03, RF-05, RF-08, RF-10 · <b>UC:</b> UC-01</span>
+      <span><b>Historial de modalidad:</b> RF-05 (sin borrados, RN-04)</span>
+      <span><b>Descarga de PDF:</b> API-06 → 403 si el rol no accede</span>
+    </p>
+  </main>
+</div>
+
+<div id="aviso-flotante" class="aviso oculto" style="position:fixed;right:1.2rem;bottom:1.2rem;max-width:420px;z-index:50;box-shadow:0 10px 30px rgba(11,37,69,.18)"></div>
+<script src="assets/datos.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

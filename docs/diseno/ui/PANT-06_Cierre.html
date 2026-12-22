@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PANT-06 · Cierre mensual y reportes</title>
+<link rel="stylesheet" href="assets/estilos.css">
+</head>
+<body data-pantalla="PANT-06">
+<header class="topbar">
+  <a class="marca" href="index.html">
+    <span class="logo">G2</span>
+    <span><strong>Gestión Inmobiliaria</strong><small>Prototipo de interfaz · borrador estático</small></span>
+  </a>
+  <div class="topbar-acciones">
+    <label>Período<select data-periodo><option>Noviembre 2026</option><option>Octubre 2026</option></select></label>
+    <span class="rol"><span class="punto"></span><span class="nombre-rol">Propietario</span></span>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="lateral" data-nav></aside>
+  <main class="contenido">
+    <div class="migas">Prototipo / <b>PANT-06</b></div>
+    <div class="cabecera-pantalla">
+      <div>
+        <h1>Cierre mensual y reportes</h1>
+        <p class="sub">PANT-06 · <b>Propietario</b> · <code>RF-15–RF-18</code> · <code>RNF-06</code> · <code>UC-06</code> · API-10, API-11</p>
+      </div>
+      <div class="acciones">
+        <div class="campo">
+          <label for="cierre-propiedad">Propiedad</label>
+          <select id="cierre-propiedad"></select>
+        </div>
+        <span id="cierre-estado"></span>
+      </div>
+    </div>
+
+    <div class="rejilla k2-ancha">
+      <div class="tarjeta">
+        <div class="cabeza"><h2>Liquidación de noviembre 2026</h2><span class="nota">RN-01 · RN-02</span></div>
+        <div class="cuerpo">
+          <dl class="lista-datos">
+            <div><dt>Ingresos brutos del período</dt><dd id="cierre-ingresos">—</dd></div>
+            <div><dt>Egresos operativos</dt><dd id="cierre-egresos">—</dd></div>
+            <div><dt>Base de comisión</dt><dd id="cierre-base">—</dd></div>
+            <div><dt>Porcentaje pactado</dt><dd id="cierre-porcentaje">—</dd></div>
+            <div><dt>Comisión del administrador</dt><dd id="cierre-comision">—</dd></div>
+            <div style="border-bottom:0;padding-top:.7rem;margin-top:.3rem;border-top:1px solid var(--linea)">
+              <dt style="font-weight:700;color:var(--tinta)">Utilidad neta</dt>
+              <dd style="font-size:1.05rem;color:var(--ok)" id="cierre-utilidad">—</dd>
+            </div>
+          </dl>
+
+          <div id="cierre-aviso" class="mt2"></div>
+
+          <div class="acciones mt2">
+            <button class="btn primario" id="btn-cerrar-mes" type="button">Ejecutar cierre mensual</button>
+            <button class="btn" data-export="pdf" type="button">Exportar PDF</button>
+            <button class="btn" data-export="xlsx" type="button">Exportar Excel</button>
+            <button class="btn" data-export="csv" type="button">Exportar CSV</button>
+          </div>
+          <div id="aviso-flotante" class="aviso oculto mt2"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="tarjeta">
+          <div class="cabeza"><h2>Composición del período</h2></div>
+          <div class="cuerpo barras">
+            <div class="fila"><span>Ingresos</span><span class="pista"><span style="width:100%"></span></span><span class="valor" id="barra-ingresos">—</span></div>
+            <div class="fila"><span>Egresos</span><span class="pista"><span class="egreso" style="width:11%"></span></span><span class="valor" id="barra-egresos">—</span></div>
+            <div class="fila"><span>Comisión</span><span class="pista"><span style="width:30%;background:var(--grafico-comision)"></span></span><span class="valor" id="barra-comision">—</span></div>
+            <div class="fila"><span>Utilidad neta</span><span class="pista"><span style="width:59%;background:var(--grafico-utilidad)"></span></span><span class="valor" id="barra-utilidad">—</span></div>
+          </div>
+          <div class="cuerpo" style="border-top:1px solid var(--linea)">
+            <p class="gris" style="font-size:.79rem;margin:0">El reporte se genera y exporta en menos de 3 s para el portafolio de 10 propiedades (RNF-06).</p>
+          </div>
+        </div>
+
+        <div class="tarjeta mt2">
+          <div class="cabeza"><h2>Qué ocurre al cerrar</h2><span class="nota">ADR-06</span></div>
+          <div class="cuerpo">
+            <p style="font-size:.83rem">1. Se calculan ingresos, egresos, comisión y utilidad en una sola transacción.</p>
+            <p style="font-size:.83rem">2. Se inserta la fila en <code>cierres_mensuales</code> con estado <code>CERRADO</code>.</p>
+            <p style="font-size:.83rem">3. El trigger <code>fn_bloquear_periodo_cerrado()</code> rechaza cualquier escritura posterior de ese período.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="pie-traza">
+      <span><b>PANT-06</b> · Propietario / cerrar el mes y exportar reportes</span>
+      <span><b>Elementos:</b> resumen de comisión y utilidad, confirmación de cierre, exportación PDF/Excel</span>
+      <span><b>RF:</b> RF-15–RF-18 · <b>RNF:</b> RNF-06 · <b>UC:</b> UC-06</span>
+    </p>
+  </main>
+</div>
+
+<!-- Confirmación del cierre -->
+<div id="dialogo-cierre" hidden style="position:fixed;inset:0;background:rgba(11,37,69,.45);display:grid;place-items:center;z-index:60">
+  <div class="tarjeta" style="max-width:460px;width:calc(100% - 2rem);box-shadow:0 24px 60px rgba(11,37,69,.3)">
+    <div class="cabeza"><h2>Confirmar cierre mensual</h2></div>
+    <div class="cuerpo">
+      <p style="font-size:.88rem">Al cerrar el período <b>noviembre 2026</b>, el sistema bloquea cualquier alta, edición o borrado de movimientos e informes de reservas de ese mes (RNF-03). La operación no se puede deshacer desde la interfaz.</p>
+      <div class="acciones mt2">
+        <button class="btn primario" id="confirmar-cierre" type="button">Sí, cerrar el período</button>
+        <button class="btn" id="cancelar-cierre" type="button">Cancelar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/datos.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
