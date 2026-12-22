@@ -1,0 +1,177 @@
+<mxfile host="Electron">
+  <diagram id="DCOMP01" name="DCOMP-01 Componentes">
+    <mxGraphModel dx="871" dy="714" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1450" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#123B5D;" value="DCOMP-01 · Diagrama de componentes — Sistema Web de Gestión Inmobiliaria" vertex="1">
+          <mxGeometry height="40" width="1500" x="40" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="sub" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontColor=#52677C;" value="DADS §3 y §5 · COMP-01 a COMP-08 · RF-01–RF-18 · RNF-01–RNF-06&amp;nbsp;" vertex="1">
+          <mxGeometry height="28" width="1500" x="40" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="l1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillOpacity=35;strokeWidth=1.1;dashed=1;fontSize=14;fontStyle=1;align=left;verticalAlign=top;spacingTop=10;spacingLeft=12;fillColor=#F2F8FD;strokeColor=#A9C9DF;fontColor=#305B78;" value="CAPA DE ACCESO Y SEGURIDAD" vertex="1">
+          <mxGeometry height="190" width="1530" x="35" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="l2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F7FAFC;fillOpacity=35;strokeColor=#A9BAC9;strokeWidth=1.1;dashed=1;fontSize=14;fontStyle=1;fontColor=#3A5166;align=left;verticalAlign=top;spacingTop=10;spacingLeft=12;" value="CAPA DE DOMINIO (server/services)" vertex="1">
+          <mxGeometry height="440" width="1530" x="35" y="345" as="geometry" />
+        </mxCell>
+        <mxCell id="l3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillOpacity=35;strokeWidth=1.1;dashed=1;fontSize=14;fontStyle=1;align=left;verticalAlign=top;spacingTop=10;spacingLeft=12;fillColor=#FBFAF5;strokeColor=#C8BE9E;fontColor=#6B5B2C;" value="CAPA DE PERSISTENCIA Y DESPLIEGUE" vertex="1">
+          <mxGeometry height="225" width="1530" x="35" y="875" as="geometry" />
+        </mxCell>
+        <mxCell id="browser" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#23415A;strokeWidth=1.5;fontSize=13;fontStyle=1;fontColor=#172033;align=center;verticalAlign=middle;fillColor=#D9ECFF;" value="Navegador&lt;br&gt;Propietario / Administrador&lt;br&gt;&lt;span style=&quot;font-weight:normal&quot;&gt;HTTP · 127.0.0.1:8080&lt;/span&gt;" vertex="1">
+          <mxGeometry height="85" width="250" x="90" y="175" as="geometry" />
+        </mxCell>
+        <mxCell id="sec" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#23415A;strokeWidth=1.5;fontSize=12;fontColor=#172033;align=left;verticalAlign=middle;spacing=8;fillColor=#CDECCF;" value="&lt;b&gt;COMP-07 · Seguridad&amp;nbsp;&lt;/b&gt;&lt;br&gt;Sesión HttpOnly · roles&lt;br&gt;Permisos por propiedad . auditoría RF-08 · RNF-01" vertex="1">
+          <mxGeometry height="125" width="330" x="465" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="api" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#23415A;strokeWidth=1.5;fontSize=12;fontColor=#172033;align=left;verticalAlign=middle;spacing=8;fillColor=#BDE0FE;" value="&lt;b&gt;COMP-08 · API e interfaz&lt;/b&gt;&lt;br&gt;HTML / CSS propio / JavaScript&lt;br&gt;Solicitud HTTP → respuesta JSON o vista RF-01–RF-18 · RNF-05 · RNF-06" vertex="1">
+          <mxGeometry height="135" width="360" x="900" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="deploynote" parent="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFF8D6;strokeColor=#C99B1B;fontSize=11;fontColor=#4D3B00;spacingTop=8;spacingLeft=8;align=left;" value="&lt;b&gt;Despliegue en servidor Ubuntu&lt;/b&gt;&lt;br&gt;Docker Engine + Docker Compose&lt;br&gt;app: PHP 8.3 + Apache en 127.0.0.1:8080&lt;br&gt;db: PostgreSQL 17, solo red interna (5432)&lt;br&gt;Apache2 de Ubuntu conserva 80/443&lt;div&gt;&lt;br/&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="135" width="250" x="1295" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="p" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#23415A;strokeWidth=1.5;fontSize=12;fontColor=#172033;align=left;verticalAlign=middle;spacing=8;fillColor=#D9F5E5;" value="&lt;b&gt;COMP-01 · Propiedades&lt;/b&gt;&lt;br&gt;Alta, actualización, modalidad, estado e historial&lt;br&gt;RF-01–RF-05 · UC-01" vertex="1">
+          <mxGeometry height="145" width="300" x="90" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="c" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#23415A;strokeWidth=1.5;fontSize=12;fontColor=#172033;align=left;verticalAlign=middle;spacing=8;fillColor=#FFE2BF;" value="&lt;b&gt;COMP-02 · Contratos y documentos&lt;/b&gt;&lt;br&gt;PDF ≤10 MB, metadatos, vigencia, alertas y hash RF-06–RF-09 · RNF-04 · UC-03 / UC-04" vertex="1">
+          <mxGeometry height="145" width="300" x="465" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="i" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#23415A;strokeWidth=1.5;fontSize=12;fontColor=#172033;align=left;verticalAlign=middle;spacing=8;fillColor=#E8F3C8;" value="&lt;b&gt;COMP-03 · Inventario valorizado&lt;/b&gt;&lt;br&gt;Ítems, cantidad, estado, valor y base del acta RF-10–RF-11 · RNF-02 · UC-05" vertex="1">
+          <mxGeometry height="145" width="300" x="840" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="m" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#23415A;strokeWidth=1.5;fontSize=12;fontColor=#172033;align=left;verticalAlign=middle;spacing=8;fillColor=#DDEBF7;" value="&lt;b&gt;COMP-04 · Movimientos financieros&lt;/b&gt;&lt;br&gt;Ingresos, egresos y comprobante opcional&lt;br&gt;RF-12–RF-13 · RNF-02 / RNF-03 · UC-06" vertex="1">
+          <mxGeometry height="145" width="300" x="1215" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="close" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#7A5C99;strokeWidth=1.5;dashed=1;fontSize=12;fontColor=#172033;align=left;verticalAlign=middle;spacing=8;fillColor=#EADCF8;" value="&lt;b&gt;COMP-05 · Cierre mensual y comisiones&amp;nbsp;&lt;/b&gt;&lt;br&gt;Liquidación, comisión y utilidad neta&lt;br&gt;RF-14, RF-15, RF-18 · RNF-02 / RNF-03&lt;br&gt;UC-08 / UC-10 · DA-02" vertex="1">
+          <mxGeometry height="155" width="360" x="280" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="reports" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#9C5C7E;strokeWidth=1.5;dashed=1;fontSize=12;fontColor=#172033;align=left;verticalAlign=middle;spacing=8;fillColor=#F8DDEB;" value="&lt;b&gt;COMP-06 · Reportes y exportación&amp;nbsp;&lt;/b&gt;&lt;br&gt;Datos consolidados → PDF / XLSX / JSON RF-16–RF-17 · RNF-06 · UC-09" vertex="1">
+          <mxGeometry height="120" width="360" x="900" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="repos" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#23415A;strokeWidth=1.5;fontSize=12;fontColor=#172033;align=left;verticalAlign=middle;spacing=8;fillColor=#FFF3D6;" value="&lt;b&gt;Repositorios (server/repositories)&lt;/b&gt;&lt;br&gt;PostgresRepository · PDO pgsql · sentencias preparadas&lt;br&gt;Propiedad, HistorialModalidad, Contrato, Inventario, Movimiento, Usuario" vertex="1">
+          <mxGeometry height="130" width="380" x="90" y="935" as="geometry" />
+        </mxCell>
+        <mxCell id="db" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;strokeColor=#23415A;strokeWidth=1.5;fontSize=12;fontColor=#172033;align=center;verticalAlign=middle;fillColor=#E6EEF5;" value="&lt;b&gt;Contenedor db · PostgreSQL 17&lt;/b&gt;&lt;br&gt;database/init.sql: 10 tablas&lt;br&gt;NUMERIC(12,2) · PK / FK / CHECK / UNIQUE&lt;br&gt;Trigger de período cerrado (RNF-03)&lt;br&gt;Volumen pgdata" vertex="1">
+          <mxGeometry height="140" width="400" x="600" y="930" as="geometry" />
+        </mxCell>
+        <mxCell id="vol" parent="1" style="shape=folder;whiteSpace=wrap;html=1;tabWidth=60;tabHeight=14;tabPosition=left;strokeColor=#23415A;strokeWidth=1.5;fontSize=12;fontColor=#172033;align=center;verticalAlign=middle;fillColor=#F3EFE2;" value="&lt;b&gt;Volumen de documentos&lt;/b&gt;&lt;br&gt;server/storage/documentos&lt;br&gt;contratos/ · comprobantes/ · actas/&lt;br&gt;PDF ≤10 MB (RNF-04)" vertex="1">
+          <mxGeometry height="130" width="380" x="1130" y="935" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="browser" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#23415A;strokeWidth=1.4;endArrow=block;endFill=1;exitX=0.5;exitY=0;entryX=0.5;entryY=0;" target="api" value="HTTP">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="215" y="135" />
+              <mxPoint x="1080" y="135" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="api" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#23415A;strokeWidth=1.4;endArrow=block;endFill=1;" target="sec" value="verifica sesión, rol y CSRF">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="api" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#23415A;strokeWidth=1.4;endArrow=block;endFill=1;" target="p" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1080" y="315" />
+              <mxPoint x="240" y="315" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="api" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#23415A;strokeWidth=1.4;endArrow=block;endFill=1;" target="c" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1080" y="315" />
+              <mxPoint x="615" y="315" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="api" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#23415A;strokeWidth=1.4;endArrow=block;endFill=1;" target="i" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1080" y="315" />
+              <mxPoint x="990" y="315" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="api" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#23415A;strokeWidth=1.4;endArrow=block;endFill=1;" target="m" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1080" y="315" />
+              <mxPoint x="1365" y="315" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="c" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#23415A;strokeWidth=1.4;endArrow=block;endFill=1;" target="p" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="i" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#23415A;strokeWidth=1.4;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.3;entryY=1;" target="p" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="990" y="590" />
+              <mxPoint x="180" y="590" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="m" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#23415A;strokeWidth=1.4;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.2;entryY=1;" target="p" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1365" y="600" />
+              <mxPoint x="150" y="600" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="close" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#71879A;strokeWidth=1.2;dashed=1;endArrow=block;endFill=1;exitX=0.85;exitY=0;entryX=0.3;entryY=1;" target="c" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="close" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#71879A;strokeWidth=1.2;dashed=1;endArrow=block;endFill=1;exitX=1;exitY=0.25;entryX=0.8;entryY=1;" target="m" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="820" y="659" />
+              <mxPoint x="820" y="610" />
+              <mxPoint x="1455" y="610" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="reports" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#71879A;strokeWidth=1.2;dashed=1;endArrow=block;endFill=1;exitX=0;exitY=0.75;entryX=1;entryY=0.75;" target="close" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="1" source="l2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#23415A;strokeWidth=1.4;endArrow=block;endFill=1;exitX=0.1;exitY=1;entryX=0.27;entryY=0;" target="repos" value="servicios → repositorios">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" edge="1" parent="1" source="repos" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#23415A;strokeWidth=1.4;endArrow=block;endFill=1;" target="db" value="SQL · red app_net">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="close" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#71879A;strokeWidth=1.2;dashed=1;dashPattern=5 4;endArrow=open;endFill=0;exitX=0.95;exitY=1;entryX=0.06;entryY=0;" target="db" value="trigger RNF-03">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="reports" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#71879A;strokeWidth=1.2;dashed=1;dashPattern=5 4;endArrow=open;endFill=0;exitX=0.2;exitY=1;entryX=0.93;entryY=0;" target="db" value="consultas (I2)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" edge="1" parent="1" source="c" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#71879A;strokeWidth=1.2;dashed=1;dashPattern=5 4;endArrow=open;endFill=0;exitX=1;exitY=0.8;entryX=0.5;entryY=0;" target="vol" value="PDF de contratos">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="800" y="536" />
+              <mxPoint x="800" y="840" />
+              <mxPoint x="1320" y="840" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e18" edge="1" parent="1" source="m" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#71879A;strokeWidth=1.2;dashed=1;dashPattern=5 4;endArrow=open;endFill=0;exitX=0.95;exitY=1;entryX=0.85;entryY=0;" target="vol" value="comprobantes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFF8D6;strokeColor=#C99B1B;fontSize=11;fontColor=#4D3B00;spacingTop=8;spacingLeft=8;align=left;" value="&lt;b&gt;LEYENDA&lt;/b&gt;&lt;br&gt;Flecha continua: llamada o dependencia (apunta al componente que se usa).&lt;br&gt;Flecha discontinua abierta: persistencia en base de datos o archivos.&lt;br&gt;Borde punteado: componente del Incremento 2, aún no implementado.&lt;br&gt;Texto en cursiva: archivo o carpeta del repositorio que lo implementa." vertex="1">
+          <mxGeometry height="125" width="450" x="55" y="1120" as="geometry" />
+        </mxCell>
+        <mxCell id="trace" parent="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFF8D6;strokeColor=#C99B1B;fontSize=11;fontColor=#4D3B00;spacingTop=8;spacingLeft=8;align=left;" value="&lt;b&gt;TRAZABILIDAD&lt;/b&gt;&lt;br&gt;COMP-01 RF-01–RF-05 · COMP-02 RF-06–RF-09 · COMP-03 RF-10–RF-11&lt;br&gt;COMP-04 RF-12–RF-13 · COMP-05 RF-14/RF-15/RF-18 (I2)&lt;br&gt;COMP-06 RF-16/RF-17 (I2) · COMP-07 RF-08 · COMP-08 RF-01–RF-18&lt;br&gt;Incremento 1: RF-01 a RF-13" vertex="1">
+          <mxGeometry height="135" width="600" x="535" y="1120" as="geometry" />
+        </mxCell>
+        <mxCell id="quality" parent="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFF8D6;strokeColor=#C99B1B;fontSize=11;fontColor=#4D3B00;spacingTop=8;spacingLeft=8;align=left;" value="&lt;b&gt;DECISIONES Y CALIDAD&lt;/b&gt;&lt;br&gt;ADR-01 Docker Compose · ADR-02 Monolito PHP 8.3 + Apache&lt;br&gt;ADR-03 HTML/CSS/JS propio · ADR-04 volumen de PDF&lt;br&gt;ADR-05 sesión/roles · ADR-06 NUMERIC + trigger&lt;br&gt;ADR-07 reportes PDF/Excel ≤3 s&amp;nbsp;" vertex="1">
+          <mxGeometry height="135" width="375" x="1170" y="1120" as="geometry" />
+        </mxCell>
+        <mxCell id="result" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F0FA;strokeColor=#5C93B6;fontSize=14;fontStyle=1;fontColor=#23415A;align=center;verticalAlign=middle;" value="FLUJO GLOBAL: Navegador → COMP-08 (server/api) → servicios de dominio → repositorios → PostgreSQL&lt;br&gt;&lt;span style=&quot;font-weight:normal&quot;&gt;COMP-07 controla el acceso de forma transversal en cada petición.&lt;/span&gt;" vertex="1">
+          <mxGeometry height="70" width="1100" x="250" y="1320" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
